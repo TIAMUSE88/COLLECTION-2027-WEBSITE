@@ -165,12 +165,22 @@ p {
 .skills {
   min-height: 850px;
   position: relative;
+  isolation: isolate;
   padding: 0 40px 70px;
   background-color: #d6e4dd;
+}
+
+/* Filtered ChromeCroc background */
+.skills::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image: url("/images/ChromeCroc.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
+  filter: contrast(1.1) saturate(0.85);
+  z-index: -1;
 }
 
 /* SECTION CONTENT */
@@ -255,6 +265,14 @@ p {
   width: 400px;
   text-align: center;
   color: #f7f6f2;
+}
+.chrome-image {
+  filter: grayscale(30%);
+  transition: filter 0.4s ease;
+}
+
+.chrome-image:hover {
+  filter: grayscale(0%);
 }
 
 /* TABLE HEADING */
@@ -818,9 +836,35 @@ a:hover {
   }
 
   .brand-logo {
-    width: 50px;
+    width: 130px;
+    max-width: 70%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
   }
+
   .kissy {
     max-width: 7em;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  footer {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 25px;
+    padding: 45px 25px;
+  }
+
+  .copyright {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+  }
+
+  .tracey,
+  .portfolio {
+    width: 100%;
+    max-width: 100%;
   }
 }
